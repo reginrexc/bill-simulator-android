@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="0.168"
+        android:scaleY="0.168"
+        android:translateX="10.992"
+        android:translateY="10.992">
+        <!-- Meter arc ticks -->
+        <path
+            android:pathData="M 118,292 A 168,168 0 0,1 160,142"
+            android:strokeAlpha="0.22"
+            android:strokeColor="#FFFFFF"
+            android:strokeLineCap="round"
+            android:strokeWidth="10" />
+        <path
+            android:pathData="M 394,292 A 168,168 0 0,0 352,142"
+            android:strokeAlpha="0.22"
+            android:strokeColor="#FFFFFF"
+            android:strokeLineCap="round"
+            android:strokeWidth="10" />
+
+        <!-- Gauge dots -->
+        <path
+            android:fillAlpha="0.35"
+            android:fillColor="#FFFFFF"
+            android:pathData="M 111,292 A 7,7 0 1,0 125,292 A 7,7 0 1,0 111,292 Z" />
+        <path
+            android:fillAlpha="0.35"
+            android:fillColor="#FFFFFF"
+            android:pathData="M 153,142 A 7,7 0 1,0 167,142 A 7,7 0 1,0 153,142 Z" />
+        <path
+            android:fillAlpha="0.35"
+            android:fillColor="#FFFFFF"
+            android:pathData="M 387,292 A 7,7 0 1,0 401,292 A 7,7 0 1,0 387,292 Z" />
+        <path
+            android:fillAlpha="0.35"
+            android:fillColor="#FFFFFF"
+            android:pathData="M 345,142 A 7,7 0 1,0 359,142 A 7,7 0 1,0 345,142 Z" />
+        <path
+            android:fillAlpha="0.35"
+            android:fillColor="#FFFFFF"
+            android:pathData="M 249,88 A 7,7 0 1,0 263,88 A 7,7 0 1,0 249,88 Z" />
+
+        <!-- Lightning bolt -->
+        <path
+            android:pathData="M 295,78 L 164,278 L 238,278 L 203,434 L 348,218 L 269,218 Z"
+            android:strokeAlpha="0.18"
+            android:strokeColor="#B96A00"
+            android:strokeLineJoin="round"
+            android:strokeWidth="2">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:endX="256"
+                    android:endY="434"
+                    android:startX="256"
+                    android:startY="78"
+                    android:type="linear">
+                    <item
+                        android:color="#FFFFE45A"
+                        android:offset="0" />
+                    <item
+                        android:color="#FFFFC61A"
+                        android:offset="0.55" />
+                    <item
+                        android:color="#FFFF9D00"
+                        android:offset="1" />
+                </gradient>
+            </aapt:attr>
+        </path>
+
+        <!-- Bill / receipt card at bottom -->
+        <group>
+            <clip-path android:pathData="M 154,356 L 358,356 A 18,18 0 0,1 376,374 L 376,410 A 18,18 0 0,1 358,428 L 154,428 A 18,18 0 0,1 136,410 L 136,374 A 18,18 0 0,1 154,356 Z" />
+            <path
+                android:pathData="M 154,356 L 358,356 A 18,18 0 0,1 376,374 L 376,410 A 18,18 0 0,1 358,428 L 154,428 A 18,18 0 0,1 136,410 L 136,374 A 18,18 0 0,1 154,356 Z"
+                android:strokeAlpha="0.08"
+                android:strokeColor="#0F2447"
+                android:strokeWidth="1">
+                <aapt:attr name="android:fillColor">
+                    <gradient
+                        android:endX="256"
+                        android:endY="428"
+                        android:startX="256"
+                        android:startY="356"
+                        android:type="linear">
+                        <item
+                            android:color="#FFFFFFFF"
+                            android:offset="0" />
+                        <item
+                            android:color="#FFE8EEF7"
+                            android:offset="1" />
+                    </gradient>
+                </aapt:attr>
+            </path>
+            <!-- Folded corner notch -->
+            <path
+                android:fillColor="#D9E2EF"
+                android:pathData="M 352,356 L 376,356 L 376,380 Z" />
+            <!-- Bill lines -->
+            <path
+                android:fillAlpha="0.18"
+                android:fillColor="#0F2447"
+                android:pathData="M 164,380 L 248,380 A 4,4 0 0,1 252,384 A 4,4 0 0,1 248,388 L 164,388 A 4,4 0 0,1 160,384 A 4,4 0 0,1 164,380 Z" />
+            <path
+                android:fillAlpha="0.14"
+                android:fillColor="#0F2447"
+                android:pathData="M 164,396 L 220,396 A 4,4 0 0,1 224,400 A 4,4 0 0,1 220,404 L 164,404 A 4,4 0 0,1 160,400 A 4,4 0 0,1 164,396 Z" />
+            <!-- kWh pill -->
+            <path
+                android:fillColor="#0F2447"
+                android:pathData="M 282,378 L 338,378 A 14,14 0 0,1 352,392 A 14,14 0 0,1 338,406 L 282,406 A 14,14 0 0,1 268,392 A 14,14 0 0,1 282,378 Z" />
+            <!-- "kWh" bold glyphs centered in pill -->
+            <path
+                android:fillColor="#FFC61A"
+                android:pathData="M 293.0,386.0 L 295.2,386.0 L 295.2,392.2 L 298.4,389.0 L 301.1,389.0 L 297.5,392.7 L 301.3,397.5 L 298.6,397.5 L 295.9,393.9 L 295.2,394.6 L 295.2,397.5 L 293.0,397.5 Z" />
+            <path
+                android:fillColor="#FFC61A"
+                android:pathData="M 303.0,386.0 L 305.2,386.0 L 307.2,394.3 L 309.4,386.0 L 311.4,386.0 L 313.6,394.3 L 315.6,386.0 L 317.8,386.0 L 314.8,397.5 L 312.5,397.5 L 310.4,389.6 L 308.3,397.5 L 306.0,397.5 Z" />
+            <path
+                android:fillColor="#FFC61A"
+                android:pathData="M 319.6,386.0 L 321.8,386.0 L 321.8,390.2 C 322.5,389.3 323.5,388.8 324.7,388.8 C 326.5,388.8 327.6,390.0 327.6,392.0 L 327.6,397.5 L 325.4,397.5 L 325.4,392.4 C 325.4,391.2 324.8,390.6 323.7,390.6 C 322.5,390.6 321.8,391.4 321.8,392.7 L 321.8,397.5 L 319.6,397.5 Z" />
+        </group>
+    </group>
+</vector>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="0.168"
+        android:scaleY="0.168"
+        android:translateX="10.992"
+        android:translateY="10.992">
+        <path
+            android:pathData="M 118,292 A 168,168 0 0,1 160,142"
+            android:strokeAlpha="0.5"
+            android:strokeColor="#FFFFFF"
+            android:strokeLineCap="round"
+            android:strokeWidth="10" />
+        <path
+            android:pathData="M 394,292 A 168,168 0 0,0 352,142"
+            android:strokeAlpha="0.5"
+            android:strokeColor="#FFFFFF"
+            android:strokeLineCap="round"
+            android:strokeWidth="10" />
+        <path
+            android:fillAlpha="0.65"
+            android:fillColor="#FFFFFF"
+            android:pathData="M 111,292 A 7,7 0 1,0 125,292 A 7,7 0 1,0 111,292 Z" />
+        <path
+            android:fillAlpha="0.65"
+            android:fillColor="#FFFFFF"
+            android:pathData="M 153,142 A 7,7 0 1,0 167,142 A 7,7 0 1,0 153,142 Z" />
+        <path
+            android:fillAlpha="0.65"
+            android:fillColor="#FFFFFF"
+            android:pathData="M 387,292 A 7,7 0 1,0 401,292 A 7,7 0 1,0 387,292 Z" />
+        <path
+            android:fillAlpha="0.65"
+            android:fillColor="#FFFFFF"
+            android:pathData="M 345,142 A 7,7 0 1,0 359,142 A 7,7 0 1,0 345,142 Z" />
+        <path
+            android:fillAlpha="0.65"
+            android:fillColor="#FFFFFF"
+            android:pathData="M 249,88 A 7,7 0 1,0 263,88 A 7,7 0 1,0 249,88 Z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M 295,78 L 164,278 L 238,278 L 203,434 L 348,218 L 269,218 Z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M 154,356 L 358,356 A 18,18 0 0,1 376,374 L 376,410 A 18,18 0 0,1 358,428 L 154,428 A 18,18 0 0,1 136,410 L 136,374 A 18,18 0 0,1 154,356 Z" />
+    </group>
+</vector>

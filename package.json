@@ -1,0 +1,11 @@
+{
+  "name": "bill-simulator-rules-tests",
+  "private": true,
+  "description": "Firestore security rules test suite for Bill Simulator",
+  "scripts": {
+    "test:rules": "node --test firestore.test.js"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^5.0.1"
+  }
+}

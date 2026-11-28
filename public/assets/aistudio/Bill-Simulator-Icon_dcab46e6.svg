@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Bill Simulator app icon">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0F2447"/>
+      <stop offset="0.55" stop-color="#143A6B"/>
+      <stop offset="1" stop-color="#1E5AA8"/>
+    </linearGradient>
+    <linearGradient id="bolt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFE45A"/>
+      <stop offset="0.55" stop-color="#FFC61A"/>
+      <stop offset="1" stop-color="#FF9D00"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#E8EEF7"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Squircle / rounded-square tile. Background outside this shape is transparent. -->
+  <rect x="8" y="8" width="496" height="496" rx="112" fill="url(#bg)"/>
+
+  <!-- Subtle top light -->
+  <rect x="8" y="8" width="496" height="496" rx="112" fill="#FFFFFF" opacity="0.06"/>
+
+  <!-- Meter arc - faint gauge ticks around the bolt -->
+  <g fill="none" stroke="#FFFFFF" stroke-linecap="round" opacity="0.22">
+    <path d="M 118 292 A 168 168 0 0 1 160 142" stroke-width="10"/>
+    <path d="M 394 292 A 168 168 0 0 0 352 142" stroke-width="10"/>
+  </g>
+  <g fill="#FFFFFF" opacity="0.35">
+    <circle cx="118" cy="292" r="7"/>
+    <circle cx="160" cy="142" r="7"/>
+    <circle cx="394" cy="292" r="7"/>
+    <circle cx="352" cy="142" r="7"/>
+    <circle cx="256" cy="88" r="7"/>
+  </g>
+
+  <!-- Bolt -->
+  <path d="M 295 78 L 164 278 L 238 278 L 203 434 L 348 218 L 269 218 Z" fill="url(#bolt)"/>
+  <path d="M 295 78 L 164 278 L 238 278 L 203 434 L 348 218 L 269 218 Z" fill="none" stroke="#B96A00" stroke-opacity="0.18" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Bill / receipt card at bottom -->
+  <g>
+    <rect x="136" y="356" width="240" height="72" rx="18" fill="url(#card)"/>
+    <rect x="136" y="356" width="240" height="72" rx="18" fill="none" stroke="#0F2447" stroke-opacity="0.08" stroke-width="1"/>
+    <!-- Folded corner / receipt notch -->
+    <path d="M 352 356 L 376 356 L 376 380 Z" fill="#D9E2EF"/>
+    <!-- Bill lines -->
+    <rect x="160" y="380" width="92" height="8" rx="4" fill="#0F2447" opacity="0.18"/>
+    <rect x="160" y="396" width="64" height="8" rx="4" fill="#0F2447" opacity="0.14"/>
+    <!-- kWh pill -->
+    <rect x="268" y="378" width="84" height="28" rx="14" fill="#0F2447"/>
+    <text x="310" y="397" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="15" font-weight="800" letter-spacing="0.5" fill="#FFC61A" text-anchor="middle">kWh</text>
+  </g>
+</svg>

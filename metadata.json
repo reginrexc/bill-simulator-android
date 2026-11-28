@@ -1,0 +1,6 @@
+{
+  "name": "Bill Simulator",
+  "description": "Electricity bill simulator with manual meter reading and projected cost breakdown.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

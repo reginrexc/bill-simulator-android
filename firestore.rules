@@ -1,0 +1,161 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidMonth(m) {
+      return m in ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    }
+
+    function isValidTheme(t) {
+      return t in ['PROFESSIONAL', 'OCEAN', 'FOREST', 'SUNSET'];
+    }
+
+    function isValidBillingRecord(data, userId) {
+      return data.userId is string &&
+             data.userId == userId &&
+             data.month is string &&
+             data.month.size() == 3 &&
+             isValidMonth(data.month) &&
+             data.year is int &&
+             data.year >= 1970 &&
+             data.year <= 2100 &&
+             data.readingDay is int &&
+             data.readingDay >= 1 &&
+             data.readingDay <= 31 &&
+             data.prevKwh is number &&
+             data.prevKwh >= 0 &&
+             data.prevKwh <= 100000000 &&
+             data.currentKwh is number &&
+             data.currentKwh >= 0 &&
+             data.currentKwh <= 100000000 &&
+             data.totalAmount is number &&
+             data.totalAmount >= -100000000 &&
+             data.totalAmount <= 100000000 &&
+             data.clientTimestamp is int &&
+             data.clientTimestamp >= 0 &&
+             data.voided is bool &&
+             data.reversal is bool &&
+             !(data.voided == true && data.reversal == true) &&
+             ((data.reversal == true && data.totalAmount <= 0) ||
+              (data.reversal == false && data.totalAmount >= 0 && data.currentKwh > data.prevKwh)) &&
+             (!('reversedBillingId' in data) ||
+              (data.reversedBillingId is string && isValidId(data.reversedBillingId))) &&
+             data.createdAt is timestamp &&
+             data.createdAt <= request.time &&
+             data.updatedAt is timestamp &&
+             data.updatedAt <= request.time;
+    }
+
+    function isValidUserPreferences(data, userId) {
+      return data.userId is string &&
+             data.userId == userId &&
+             data.readingCycleDate is int &&
+             data.readingCycleDate >= 1 &&
+             data.readingCycleDate <= 31 &&
+             data.themeProfile is string &&
+             data.themeProfile.size() <= 30 &&
+             isValidTheme(data.themeProfile) &&
+             data.createdAt is timestamp &&
+             data.createdAt <= request.time &&
+             data.updatedAt is timestamp &&
+             data.updatedAt <= request.time;
+    }
+
+    match /users/{userId}/billings/{billingId} {
+      allow get: if isOwner(userId) && isValidId(billingId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(billingId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'month', 'year', 'readingDay',
+                         'prevKwh', 'currentKwh', 'totalAmount',
+                         'clientTimestamp', 'voided', 'reversal',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'month', 'year', 'readingDay',
+                         'prevKwh', 'currentKwh', 'totalAmount',
+                         'clientTimestamp', 'voided', 'reversal',
+                         'reversedBillingId', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidBillingRecord(incoming(), userId) &&
+                       (incoming().reversal == false || ('reversedBillingId' in incoming()));
+
+      allow update: if isOwner(userId) &&
+                       isValidId(billingId) &&
+                       isValidBillingRecord(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().reversal == existing().reversal &&
+                       incoming().clientTimestamp == existing().clientTimestamp &&
+                       existing().reversal == false &&
+                       existing().voided == false &&
+                       (
+                         (incoming().voided == false &&
+                          incoming().diff(existing()).affectedKeys().hasOnly([
+                            'month', 'year', 'readingDay',
+                            'prevKwh', 'currentKwh', 'totalAmount', 'updatedAt'
+                          ])) ||
+                         (incoming().voided == true &&
+                          incoming().diff(existing()).affectedKeys().hasOnly([
+                            'voided', 'updatedAt'
+                          ]))
+                       );
+
+      allow delete: if false;
+    }
+
+    match /users/{userId}/settings/{settingId} {
+      allow get: if isOwner(userId) && settingId == 'preferences';
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       settingId == 'preferences' &&
+                       incoming().keys().hasAll([
+                         'userId', 'readingCycleDate', 'themeProfile',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'readingCycleDate', 'themeProfile',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidUserPreferences(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       settingId == 'preferences' &&
+                       isValidUserPreferences(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'readingCycleDate', 'themeProfile', 'updatedAt'
+                       ]);
+
+      allow delete: if false;
+    }
+  }
+}

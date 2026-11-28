@@ -1,0 +1,131 @@
+{
+  "entities": {
+    "BillingRecord": {
+      "title": "BillingRecord",
+      "description": "Electricity billing statement or reversal adjustment entry scoped to a user",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID"
+        },
+        "month": {
+          "type": "string",
+          "enum": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+          "description": "Billing month abbreviation"
+        },
+        "year": {
+          "type": "integer",
+          "description": "Billing calendar year (1970-2100)"
+        },
+        "readingDay": {
+          "type": "integer",
+          "description": "Day of month for the meter reading (1-31)"
+        },
+        "prevKwh": {
+          "type": "number",
+          "description": "Previous meter reading in kWh"
+        },
+        "currentKwh": {
+          "type": "number",
+          "description": "Current meter reading in kWh"
+        },
+        "totalAmount": {
+          "type": "number",
+          "description": "Total bill amount (negative for reversal adjustment records)"
+        },
+        "clientTimestamp": {
+          "type": "integer",
+          "description": "Original client epoch timestamp in milliseconds"
+        },
+        "voided": {
+          "type": "boolean",
+          "description": "True when a standard billing record has been voided"
+        },
+        "reversal": {
+          "type": "boolean",
+          "description": "True when this record is a reversal adjustment for a voided bill"
+        },
+        "reversedBillingId": {
+          "type": "string",
+          "description": "Optional document ID of the original voided billing record"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp written via FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp written via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": [
+        "userId",
+        "month",
+        "year",
+        "readingDay",
+        "prevKwh",
+        "currentKwh",
+        "totalAmount",
+        "clientTimestamp",
+        "voided",
+        "reversal",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPreferences": {
+      "title": "UserPreferences",
+      "description": "Synced user preferences for reading cycle day and theme profile",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID"
+        },
+        "readingCycleDate": {
+          "type": "integer",
+          "description": "Default fallback reading day of month (1-31)"
+        },
+        "themeProfile": {
+          "type": "string",
+          "enum": ["PROFESSIONAL", "OCEAN", "FOREST", "SUNSET"],
+          "description": "Selected theme profile enum name"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp written via FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp written via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": [
+        "userId",
+        "readingCycleDate",
+        "themeProfile",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/billings/{billingId}": {
+      "schema": {
+        "$ref": "#/entities/BillingRecord"
+      },
+      "description": "Per-user electricity billing records and reversal entries"
+    },
+    "/users/{userId}/settings/{settingId}": {
+      "schema": {
+        "$ref": "#/entities/UserPreferences"
+      },
+      "description": "Per-user synced app preferences (preferences document)"
+    }
+  }
+}
