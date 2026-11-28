@@ -23,8 +23,10 @@ import androidx.compose.material.icons.filled.Analytics
 import androidx.compose.material.icons.filled.CalendarToday
 import androidx.compose.material.icons.filled.CloudDone
 import androidx.compose.material.icons.filled.CloudOff
+import androidx.compose.material.icons.filled.CloudSync
 import androidx.compose.material.icons.filled.ElectricBolt
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material.icons.outlined.Analytics
 import androidx.compose.material.icons.outlined.Home
@@ -276,6 +278,7 @@ class MainActivity : ComponentActivity() {
                             ThemeManager.setTheme(profile, context)
                             billingViewModel.onThemeChanged(profile)
                         },
+                        onRetrySync = { billingViewModel.retryPendingSync() },
                         onSignInSuccess = {},
                         onSignOut = {
                             signOutWithCleanup(
@@ -457,6 +460,7 @@ fun SettingsDialog(
     signedInEmail: String?,
     isSignedIn: Boolean,
     onThemeSelected: (ThemeProfile) -> Unit,
+    onRetrySync: () -> Unit = {},
     onSignInSuccess: () -> Unit,
     onSignOut: () -> Unit,
     onDismiss: () -> Unit
@@ -511,9 +515,17 @@ fun SettingsDialog(
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             Icon(
-                                imageVector = if (isSignedIn) Icons.Filled.CloudDone else Icons.Filled.CloudOff,
+                                imageVector = when {
+                                    !isSignedIn -> Icons.Filled.CloudOff
+                                    syncState is SyncState.Partial -> Icons.Filled.CloudSync
+                                    else -> Icons.Filled.CloudDone
+                                },
                                 contentDescription = null,
-                                tint = if (isSignedIn) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                                tint = when {
+                                    !isSignedIn -> MaterialTheme.colorScheme.onSurfaceVariant
+                                    syncState is SyncState.Partial || syncState is SyncState.Error -> MaterialTheme.colorScheme.error
+                                    else -> MaterialTheme.colorScheme.primary
+                                },
                                 modifier = Modifier.size(18.dp)
                             )
                             Text(
@@ -521,10 +533,23 @@ fun SettingsDialog(
                                     is SyncState.LocalOnly -> "Local-only storage (sign in to sync)"
                                     is SyncState.Syncing -> "Uploading & syncing ${syncState.email ?: "account"}..."
                                     is SyncState.Synced -> "Synced (${syncState.cloudCount} cloud records) • ${syncState.email ?: signedInEmail ?: ""}"
+                                    is SyncState.Partial -> "Synced (${syncState.cloudCount} cloud records) • ${syncState.pendingCount} pending upload"
                                     is SyncState.Error -> "Sync error: ${syncState.message}"
                                 },
                                 style = MaterialTheme.typography.bodySmall,
-                                color = if (syncState is SyncState.Error) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
+                                color = if (syncState is SyncState.Error || syncState is SyncState.Partial) {
+                                    MaterialTheme.colorScheme.error
+                                } else {
+                                    MaterialTheme.colorScheme.onSurface
+                                }
+                            )
+                        }
+
+                        if (syncState is SyncState.Partial && !syncState.lastError.isNullOrBlank()) {
+                            Text(
+                                text = "Last upload issue: ${syncState.lastError}",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
 
@@ -537,6 +562,22 @@ fun SettingsDialog(
                         }
 
                         if (isSignedIn) {
+                            if (syncState is SyncState.Partial || syncState is SyncState.Error) {
+                                FilledTonalButton(
+                                    onClick = onRetrySync,
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .testTag("retry_sync_button")
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Filled.Refresh,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(16.dp)
+                                    )
+                                    Spacer(modifier = Modifier.width(6.dp))
+                                    Text("Retry Sync")
+                                }
+                            }
                             OutlinedButton(
                                 onClick = {
                                     authError = null

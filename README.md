@@ -79,10 +79,11 @@ This project is built through a structured **human-directed, AI-assisted** workf
 │   ├── AnalysisScreen.kt             # Custom Canvas charts (3M/6M/1Y/All) & dual-average insights
 │   ├── BillingViewModel.kt           # Billing state, Room writes, and Firestore sync orchestration
 │   ├── cloud/
+│   │   ├── BillingSyncClient.kt      # Cloud sync abstraction for testability & decoupling
 │   │   ├── GoogleAuthHelper.kt       # Credential Manager Google Sign-In & clean sign-out
 │   │   ├── FirestoreModels.kt        # Firestore document data classes
 │   │   ├── FirestoreSyncRepository.kt# User-scoped Firestore listeners & writes
-│   │   └── FirestoreErrorHandler.kt  # Structured Firestore error logging
+│   │   └── FirestoreErrorHandler.kt  # Structured Firestore error logging (PII redacted in release)
 │   ├── data/
 │   │   ├── Billing.kt                # Room @Entity
 │   │   ├── BillingDao.kt             # Parameterized queries & transactional void/reversal
@@ -95,7 +96,8 @@ This project is built through a structured **human-directed, AI-assisted** workf
 │       ├── ThemeState.kt             # ThemeProfile & SharedPreferences persistence
 │       └── Type.kt                   # Plus Jakarta Sans & Inter typography
 ├── app/google-services.json.example  # Sanitized Firebase Android config template
-├── app/src/test/java/com/example/    # Unit, Robolectric, and Roborazzi tests
+├── app/schemas/                      # Exported Room database schema snapshots
+├── app/src/test/java/com/example/    # Unit, Robolectric, migration, sync, and Roborazzi tests
 ├── docs/screenshots/                 # Stripped app screenshots used in README
 ├── firestore.rules                   # Zero-trust per-user Firestore security rules
 ├── firestore.test.js                 # Firestore security rules emulator tests

@@ -4,7 +4,7 @@ import android.content.SharedPreferences
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.cloud.FirestoreSyncRepository
+import com.example.cloud.BillingSyncClient
 import com.example.data.Billing
 import com.example.data.BillingRepository
 import com.example.data.clampedReadingDay
@@ -26,19 +26,41 @@ import kotlinx.coroutines.launch
 sealed interface SyncState {
     data object LocalOnly : SyncState
     data class Syncing(val email: String?) : SyncState
-    data class Synced(val email: String?, val cloudCount: Int) : SyncState
+    data class Synced(
+        val email: String?,
+        val cloudCount: Int,
+        val lastSyncedMillis: Long? = null
+    ) : SyncState
+    data class Partial(
+        val email: String?,
+        val cloudCount: Int,
+        val pendingCount: Int,
+        val failedCount: Int,
+        val lastError: String? = null
+    ) : SyncState
     data class Error(val message: String) : SyncState
 }
 
+private data class UploadBatchResult(
+    val attempted: Int,
+    val succeeded: Int,
+    val failed: Int,
+    val lastError: String?
+)
+
 class BillingViewModel(
     private val repository: BillingRepository,
-    private val syncRepository: FirestoreSyncRepository,
+    private val syncRepository: BillingSyncClient,
     private val sharedPrefs: SharedPreferences
 ) : ViewModel() {
 
     private val activeUserIdFlow = MutableStateFlow<String?>(null)
     private var activeUserEmail: String? = null
     private var syncJob: Job? = null
+    private var latestCloudCount: Int = 0
+    private var hasObservedCloud: Boolean = false
+    private var lastUploadFailures: Int = 0
+    private var lastUploadError: String? = null
 
     val allBillings: StateFlow<List<Billing>> = combine(
         repository.allBillings,
@@ -58,6 +80,54 @@ class BillingViewModel(
     private val _syncState = MutableStateFlow<SyncState>(SyncState.LocalOnly)
     val syncState: StateFlow<SyncState> = _syncState.asStateFlow()
 
+    private suspend fun flushPendingUploads(uid: String): UploadBatchResult {
+        val pendingLocal = repository.getPendingSyncForUser(uid)
+        var succeeded = 0
+        var failed = 0
+        var lastErr: String? = null
+
+        for (localBill in pendingLocal) {
+            val pushResult = syncRepository.pushBilling(uid, localBill)
+            if (pushResult.isSuccess) {
+                repository.markSynced(localBill.remoteId, uid)
+                succeeded++
+            } else {
+                failed++
+                lastErr = pushResult.exceptionOrNull()?.localizedMessage ?: "Upload failed"
+            }
+        }
+        lastUploadFailures = failed
+        lastUploadError = lastErr
+        return UploadBatchResult(
+            attempted = pendingLocal.size,
+            succeeded = succeeded,
+            failed = failed,
+            lastError = lastErr
+        )
+    }
+
+    private suspend fun updateResolvedSyncState(uid: String) {
+        if (activeUserIdFlow.value != uid) return
+        val remainingPending = repository.getPendingSyncForUser(uid).size
+        _syncState.value = if (remainingPending > 0) {
+            SyncState.Partial(
+                email = activeUserEmail,
+                cloudCount = latestCloudCount,
+                pendingCount = remainingPending,
+                failedCount = maxOf(lastUploadFailures, remainingPending),
+                lastError = lastUploadError
+            )
+        } else if (hasObservedCloud) {
+            SyncState.Synced(
+                email = activeUserEmail,
+                cloudCount = latestCloudCount,
+                lastSyncedMillis = System.currentTimeMillis()
+            )
+        } else {
+            SyncState.Syncing(activeUserEmail)
+        }
+    }
+
     fun startCloudSync(uid: String, email: String?) {
         if (uid.isBlank()) return
         if (activeUserIdFlow.value == uid && syncJob?.isActive == true) return
@@ -65,19 +135,17 @@ class BillingViewModel(
         val previousJob = syncJob
         activeUserIdFlow.value = uid
         activeUserEmail = email
+        latestCloudCount = 0
+        hasObservedCloud = false
+        lastUploadFailures = 0
+        lastUploadError = null
         _syncState.value = SyncState.Syncing(email)
 
         syncJob = viewModelScope.launch {
             previousJob?.cancelAndJoin()
             try {
                 // 1. Upload existing un-synced local Room records & initial preferences to user's Firestore
-                val pendingLocal = repository.getPendingSyncForUser(uid)
-                for (localBill in pendingLocal) {
-                    val pushResult = syncRepository.pushBilling(uid, localBill)
-                    if (pushResult.isSuccess) {
-                        repository.markSynced(localBill.remoteId, uid)
-                    }
-                }
+                flushPendingUploads(uid)
                 syncRepository.pushPreferences(
                     userId = uid,
                     readingCycleDate = 1,
@@ -115,7 +183,9 @@ class BillingViewModel(
                     }
                     .collect { remoteBillings ->
                         repository.upsertFromCloud(uid, remoteBillings)
-                        _syncState.value = SyncState.Synced(activeUserEmail, remoteBillings.size)
+                        latestCloudCount = remoteBillings.size
+                        hasObservedCloud = true
+                        updateResolvedSyncState(uid)
                     }
             } catch (e: CancellationException) {
                 throw e
@@ -126,11 +196,38 @@ class BillingViewModel(
         }
     }
 
+    fun retryPendingSync() {
+        val uid = activeUserIdFlow.value ?: return
+        val email = activeUserEmail
+        if (syncJob == null || syncJob?.isCancelled == true || _syncState.value is SyncState.Error) {
+            syncJob = null
+            startCloudSync(uid, email)
+            return
+        }
+        viewModelScope.launch {
+            _syncState.value = SyncState.Syncing(email)
+            try {
+                flushPendingUploads(uid)
+                updateResolvedSyncState(uid)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.w(TAG, "Retry pending sync failed", e)
+                lastUploadError = e.localizedMessage ?: "Retry failed"
+                updateResolvedSyncState(uid)
+            }
+        }
+    }
+
     suspend fun stopCloudSync() {
         syncJob?.cancelAndJoin()
         syncJob = null
         activeUserIdFlow.value = null
         activeUserEmail = null
+        latestCloudCount = 0
+        hasObservedCloud = false
+        lastUploadFailures = 0
+        lastUploadError = null
         _syncState.value = SyncState.LocalOnly
     }
 
@@ -138,7 +235,7 @@ class BillingViewModel(
         if (billing.isVoided || billing.isReversal) return
         viewModelScope.launch {
             val uid = activeUserIdFlow.value
-            val saved = repository.insertAndReturn(
+            repository.insertAndReturn(
                 billing.copy(
                     readingDay = clampedReadingDay(billing.year, billing.month, billing.readingDay),
                     syncOwnerUid = uid ?: billing.syncOwnerUid,
@@ -146,10 +243,8 @@ class BillingViewModel(
                 )
             )
             if (uid != null) {
-                val res = syncRepository.pushBilling(uid, saved)
-                if (res.isSuccess) {
-                    repository.markSynced(saved.remoteId, uid)
-                }
+                flushPendingUploads(uid)
+                updateResolvedSyncState(uid)
             }
         }
     }
@@ -164,7 +259,7 @@ class BillingViewModel(
     ) {
         viewModelScope.launch {
             val uid = activeUserIdFlow.value
-            val saved = repository.insertAndReturn(
+            repository.insertAndReturn(
                 Billing(
                     month = month,
                     year = year,
@@ -177,10 +272,8 @@ class BillingViewModel(
                 )
             )
             if (uid != null) {
-                val res = syncRepository.pushBilling(uid, saved)
-                if (res.isSuccess) {
-                    repository.markSynced(saved.remoteId, uid)
-                }
+                flushPendingUploads(uid)
+                updateResolvedSyncState(uid)
             }
         }
     }
@@ -188,17 +281,10 @@ class BillingViewModel(
     fun voidBilling(billing: Billing) {
         viewModelScope.launch {
             val uid = activeUserIdFlow.value
-            val pair = repository.voidBilling(billing, uid) ?: return@launch
-            val (voidedOriginal, reversal) = pair
+            repository.voidBilling(billing, uid) ?: return@launch
             if (uid != null) {
-                val origRes = syncRepository.pushBilling(uid, voidedOriginal)
-                if (origRes.isSuccess) {
-                    repository.markSynced(voidedOriginal.remoteId, uid)
-                }
-                val revRes = syncRepository.pushBilling(uid, reversal)
-                if (revRes.isSuccess) {
-                    repository.markSynced(reversal.remoteId, uid)
-                }
+                flushPendingUploads(uid)
+                updateResolvedSyncState(uid)
             }
         }
     }

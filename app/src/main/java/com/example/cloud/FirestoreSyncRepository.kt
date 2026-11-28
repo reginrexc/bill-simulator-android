@@ -24,7 +24,7 @@ import java.util.UUID
 class FirestoreSyncRepository(
     private val db: FirebaseFirestore,
     private val auth: FirebaseAuth = Firebase.auth
-) {
+) : BillingSyncClient {
     constructor(context: Context) : this(
         FirebaseFirestore.getInstance(
             context.applicationContext.getString(R.string.firestore_database_id)
@@ -41,7 +41,7 @@ class FirestoreSyncRepository(
         return if (cleaned.isBlank()) UUID.randomUUID().toString() else cleaned.take(128)
     }
 
-    fun observeBillings(userId: String): Flow<List<FirestoreBilling>> = flow {
+    override fun observeBillings(userId: String): Flow<List<FirestoreBilling>> = flow {
         val uid = requireUserId()
         check(uid == userId) { "Signed-in user changed; refusing cross-user query." }
         val path = "users/$uid/billings"
@@ -68,7 +68,7 @@ class FirestoreSyncRepository(
         )
     }
 
-    fun observePreferences(userId: String): Flow<FirestoreUserPreferences?> = flow {
+    override fun observePreferences(userId: String): Flow<FirestoreUserPreferences?> = flow {
         val uid = requireUserId()
         check(uid == userId) { "Signed-in user changed; refusing cross-user query." }
         val path = "users/$uid/settings/preferences"
@@ -100,7 +100,7 @@ class FirestoreSyncRepository(
         )
     }
 
-    suspend fun pushBilling(userId: String, billing: Billing): Result<Unit> {
+    override suspend fun pushBilling(userId: String, billing: Billing): Result<Unit> {
         val docId = sanitizeDocId(billing.remoteId)
         val docPath = "users/$userId/billings/$docId"
         return try {
@@ -166,11 +166,11 @@ class FirestoreSyncRepository(
         }
     }
 
-    suspend fun pushPreferences(
+    override suspend fun pushPreferences(
         userId: String,
         readingCycleDate: Int,
         themeProfile: ThemeProfile,
-        createOnlyIfMissing: Boolean = false
+        createOnlyIfMissing: Boolean
     ): Result<Unit> {
         val docPath = "users/$userId/settings/preferences"
         return try {
