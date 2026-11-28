@@ -1,0 +1,376 @@
+2026-11-28T09:55:36.9693721Z Current runner version: '2.338.2'
+2026-11-28T09:55:36.9724205Z ##[group]Runner Image Provisioner
+2026-11-28T09:55:36.9725223Z Hosted Compute Agent
+2026-11-28T09:55:36.9726056Z Version: 20261111.635
+2026-11-28T09:55:36.9726974Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-28T09:55:36.9727988Z Build Date: 2026-11-11T01:49:01Z
+2026-11-28T09:55:36.9728840Z Worker ID: {e03df21b-e3fc-4603-9c24-02cb63d1c02d}
+2026-11-28T09:55:36.9729780Z Region: eastus2
+2026-11-28T09:55:36.9730511Z Cloud: Azure
+2026-11-28T09:55:36.9731152Z ##[endgroup]
+2026-11-28T09:55:36.9732771Z ##[group]Operating System
+2026-11-28T09:55:36.9733577Z Ubuntu
+2026-11-28T09:55:36.9734187Z 26.04.1
+2026-11-28T09:55:36.9734991Z LTS
+2026-11-28T09:55:36.9735619Z ##[endgroup]
+2026-11-28T09:55:36.9736585Z ##[group]Runner Image
+2026-11-28T09:55:36.9737371Z Image: ubuntu-26.04
+2026-11-28T09:55:36.9738028Z Version: 20261122.9.1
+2026-11-28T09:55:36.9739696Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-28T09:55:36.9741740Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-11-28T09:55:36.9742988Z ##[endgroup]
+2026-11-28T09:55:36.9745022Z ##[group]GITHUB_TOKEN Permissions
+2026-11-28T09:55:36.9747502Z Contents: read
+2026-11-28T09:55:36.9748195Z Metadata: read
+2026-11-28T09:55:36.9749020Z Packages: read
+2026-11-28T09:55:36.9749692Z ##[endgroup]
+2026-11-28T09:55:36.9751980Z Secret source: Actions
+2026-11-28T09:55:36.9753119Z Cache mode: write
+2026-11-28T09:55:36.9754286Z Prepare workflow directory
+2026-11-28T09:55:37.0132342Z Prepare all required actions
+2026-11-28T09:55:37.0188097Z Getting action download info
+2026-11-28T09:55:37.2195560Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-11-28T09:55:37.3216855Z Download action repository 'actions/setup-java@v4' (SHA:cf277c60eb25467037889841efdb72551f06f6c3)
+2026-11-28T09:55:37.6247204Z Download action repository 'gradle/actions@v4' (SHA:ed408507eac070d1f99cc633dbcf757c94c7933a)
+2026-11-28T09:55:38.6834880Z Complete job name: build-and-test
+2026-11-28T09:55:38.7507443Z ##[group]Run actions/checkout@v4
+2026-11-28T09:55:38.7508032Z with:
+2026-11-28T09:55:38.7508309Z   repository: reginrexc/bill-simulator-android
+2026-11-28T09:55:38.7510345Z   token: ***
+2026-11-28T09:55:38.7510568Z   ssh-strict: true
+2026-11-28T09:55:38.7510789Z   ssh-user: git
+2026-11-28T09:55:38.7511012Z   persist-credentials: true
+2026-11-28T09:55:38.7511251Z   clean: true
+2026-11-28T09:55:38.7511477Z   sparse-checkout-cone-mode: true
+2026-11-28T09:55:38.7511729Z   fetch-depth: 1
+2026-11-28T09:55:38.7511944Z   fetch-tags: false
+2026-11-28T09:55:38.7512163Z   show-progress: true
+2026-11-28T09:55:38.7512389Z   lfs: false
+2026-11-28T09:55:38.7512612Z   submodules: false
+2026-11-28T09:55:38.7512847Z   set-safe-directory: true
+2026-11-28T09:55:38.7513101Z   allow-unsafe-pr-checkout: false
+2026-11-28T09:55:38.7513571Z ##[endgroup]
+2026-11-28T09:55:39.0084361Z Syncing repository: reginrexc/bill-simulator-android
+2026-11-28T09:55:39.0085878Z ##[group]Getting Git version info
+2026-11-28T09:55:39.0086568Z Working directory is '/home/runner/work/bill-simulator-android/bill-simulator-android'
+2026-11-28T09:55:39.0087210Z [command]/usr/bin/git version
+2026-11-28T09:55:39.0087928Z git version 2.56.1
+2026-11-28T09:55:39.0103258Z ##[endgroup]
+2026-11-28T09:55:39.0114620Z Temporarily overriding HOME='/home/runner/work/_temp/44b49379-3ba6-410d-934e-3f0abff0875c' before making global git config changes
+2026-11-28T09:55:39.0116089Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-28T09:55:39.0119045Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/bill-simulator-android/bill-simulator-android
+2026-11-28T09:55:39.0188171Z Deleting the contents of '/home/runner/work/bill-simulator-android/bill-simulator-android'
+2026-11-28T09:55:39.0194485Z ##[group]Initializing the repository
+2026-11-28T09:55:39.0195611Z [command]/usr/bin/git init /home/runner/work/bill-simulator-android/bill-simulator-android
+2026-11-28T09:55:39.0293926Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-28T09:55:39.0294805Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-28T09:55:39.0295575Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-28T09:55:39.0296170Z hint: call:
+2026-11-28T09:55:39.0296591Z hint:
+2026-11-28T09:55:39.0297014Z hint: 	git config --global init.defaultBranch <name>
+2026-11-28T09:55:39.0297469Z hint:
+2026-11-28T09:55:39.0297897Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-28T09:55:39.0298585Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-28T09:55:39.0299111Z hint:
+2026-11-28T09:55:39.0299416Z hint: 	git branch -m <name>
+2026-11-28T09:55:39.0299756Z hint:
+2026-11-28T09:55:39.0300229Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-28T09:55:39.0304930Z Initialized empty Git repository in /home/runner/work/bill-simulator-android/bill-simulator-android/.git/
+2026-11-28T09:55:39.0314642Z [command]/usr/bin/git remote add origin https://github.com/reginrexc/bill-simulator-android
+2026-11-28T09:55:39.0398624Z ##[endgroup]
+2026-11-28T09:55:39.0409081Z ##[group]Disabling automatic garbage collection
+2026-11-28T09:55:39.0409949Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-28T09:55:39.0411155Z ##[endgroup]
+2026-11-28T09:55:39.0411834Z ##[group]Setting up auth
+2026-11-28T09:55:39.0412470Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-28T09:55:39.0448562Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-28T09:55:39.0888782Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-28T09:55:39.0920904Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-28T09:55:39.1167500Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-28T09:55:39.1197417Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-28T09:55:39.1425345Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-28T09:55:39.1460004Z ##[endgroup]
+2026-11-28T09:55:39.1460522Z ##[group]Fetching the repository
+2026-11-28T09:55:39.1467329Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +8208d9f88aa564f58338e60f65e5db4f57d97e30:refs/remotes/origin/main
+2026-11-28T09:55:39.3881866Z From https://github.com/reginrexc/bill-simulator-android
+2026-11-28T09:55:39.3882896Z  * [new ref]         8208d9f88aa564f58338e60f65e5db4f57d97e30 -> origin/main
+2026-11-28T09:55:39.3888216Z ##[endgroup]
+2026-11-28T09:55:39.3888825Z ##[group]Determining the checkout info
+2026-11-28T09:55:39.3967331Z ##[endgroup]
+2026-11-28T09:55:39.3967963Z [command]/usr/bin/git sparse-checkout disable
+2026-11-28T09:55:39.3978487Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-28T09:55:39.3979828Z ##[group]Checking out the ref
+2026-11-28T09:55:39.3982689Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-11-28T09:55:39.4119709Z Switched to a new branch 'main'
+2026-11-28T09:55:39.4124159Z branch 'main' set up to track 'origin/main'.
+2026-11-28T09:55:39.4129656Z ##[endgroup]
+2026-11-28T09:55:39.4170202Z [command]/usr/bin/git log -1 --format=%H
+2026-11-28T09:55:39.4191631Z 8208d9f88aa564f58338e60f65e5db4f57d97e30
+2026-11-28T09:55:39.4440673Z ##[group]Run actions/setup-java@v4
+2026-11-28T09:55:39.4441116Z with:
+2026-11-28T09:55:39.4441329Z   distribution: temurin
+2026-11-28T09:55:39.4441552Z   java-version: 21
+2026-11-28T09:55:39.4441760Z   java-package: jdk
+2026-11-28T09:55:39.4441974Z   check-latest: false
+2026-11-28T09:55:39.4442189Z   server-id: github
+2026-11-28T09:55:39.4442406Z   server-username: GITHUB_ACTOR
+2026-11-28T09:55:39.4442651Z   server-password: GITHUB_TOKEN
+2026-11-28T09:55:39.4442895Z   overwrite-settings: true
+2026-11-28T09:55:39.4443128Z   job-status: success
+2026-11-28T09:55:39.4445007Z   token: ***
+2026-11-28T09:55:39.4445223Z ##[endgroup]
+2026-11-28T09:55:39.5797307Z ##[warning]setup-java v4 is deprecated and will no longer receive updates. Please migrate to actions/setup-java@v5.
+2026-11-28T09:55:39.5803615Z ##[group]Installed distributions
+2026-11-28T09:55:39.5862883Z Resolved Java 21.0.13+2 from tool-cache
+2026-11-28T09:55:39.5863226Z Setting Java 21.0.13+2 as the default
+2026-11-28T09:55:39.5871174Z (node:2185) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-28T09:55:39.5871914Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-28T09:55:39.5873477Z Creating toolchains.xml for JDK version 21 from temurin
+2026-11-28T09:55:39.5927161Z Writing to /home/runner/.m2/toolchains.xml
+2026-11-28T09:55:39.5927635Z 
+2026-11-28T09:55:39.5927887Z Java configuration:
+2026-11-28T09:55:39.5928282Z   Distribution: temurin
+2026-11-28T09:55:39.5928668Z   Version: 21.0.13+2
+2026-11-28T09:55:39.5929166Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-11-28T09:55:39.5929561Z 
+2026-11-28T09:55:39.5930065Z ##[endgroup]
+2026-11-28T09:55:39.5945662Z Creating settings.xml with server-id: github
+2026-11-28T09:55:39.5968108Z Writing to /home/runner/.m2/settings.xml
+2026-11-28T09:55:39.6231428Z ##[group]Run gradle/actions/setup-gradle@v4
+2026-11-28T09:55:39.6231741Z with:
+2026-11-28T09:55:39.6231952Z   cache-disabled: false
+2026-11-28T09:55:39.6232181Z   cache-read-only: false
+2026-11-28T09:55:39.6232432Z   cache-write-only: false
+2026-11-28T09:55:39.6232671Z   cache-overwrite-existing: false
+2026-11-28T09:55:39.6232923Z   cache-cleanup: on-success
+2026-11-28T09:55:39.6233195Z   gradle-home-cache-includes: caches
+notifications
+
+2026-11-28T09:55:39.6233498Z   add-job-summary: always
+2026-11-28T09:55:39.6233745Z   add-job-summary-as-pr-comment: never
+2026-11-28T09:55:39.6234006Z   dependency-graph: disabled
+2026-11-28T09:55:39.6234288Z   dependency-graph-report-dir: dependency-graph-reports
+2026-11-28T09:55:39.6234616Z   dependency-graph-continue-on-failure: true
+2026-11-28T09:55:39.6234890Z   build-scan-publish: false
+2026-11-28T09:55:39.6235128Z   validate-wrappers: true
+2026-11-28T09:55:39.6235359Z   allow-snapshot-wrappers: false
+2026-11-28T09:55:39.6235668Z   gradle-home-cache-strict-match: false
+2026-11-28T09:55:39.6235932Z   workflow-job-context: null
+2026-11-28T09:55:39.6238124Z   github-token: ***
+2026-11-28T09:55:39.6238355Z env:
+2026-11-28T09:55:39.6238651Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-11-28T09:55:39.6239085Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-11-28T09:55:39.6239417Z ##[endgroup]
+2026-11-28T09:55:45.9548143Z Merged default JDK locations into /home/runner/.m2/toolchains.xml
+2026-11-28T09:55:45.9549393Z Preparing cache for cleanup.
+2026-11-28T09:55:45.9552273Z ##[group]Restore Gradle state from cache
+2026-11-28T09:55:46.0478321Z Cache hit for restore-key: gradle-home-v1|Linux-X64|build-and-test[5df42585ae8f8da228c604b8b4e8707c]-33e7f1b6b8531f50ec9e13b67516b0db1eb2d83f
+2026-11-28T09:55:46.3697052Z Received 46222247 of 46222247 (100.0%), 162.7 MBs/sec
+2026-11-28T09:55:46.3697779Z Cache Size: ~44 MB (46222247 B)
+2026-11-28T09:55:46.3724433Z [command]/usr/bin/tar -xf /home/runner/work/_temp/ba8174d6-8981-4374-a4e9-275affc9765e/cache.tzst -P -C /home/runner/work/bill-simulator-android/bill-simulator-android --use-compress-program unzstd
+2026-11-28T09:55:46.5488802Z Cache restored successfully
+2026-11-28T09:55:46.5518340Z Restored cache entry with key gradle-home-v1|Linux-X64|build-and-test[5df42585ae8f8da228c604b8b4e8707c]-8208d9f88aa564f58338e60f65e5db4f57d97e30 to /home/runner/.gradle/caches,/home/runner/.gradle/notifications,/home/runner/.gradle/.setup-gradle in 594ms
+2026-11-28T09:55:46.6454613Z Cache hit for: gradle-wrapper-zips-v1-8c0de4c6bda6041d6e054bf825a89c98
+2026-11-28T09:55:46.6459905Z Cache hit for: gradle-generated-gradle-jars-v1-cb4b032a7d08b9bf1e84e9eacaebcc29
+2026-11-28T09:55:46.6525697Z Cache hit for: gradle-instrumented-jars-v1-da27189608cc64b8ccdc1e8234084779
+2026-11-28T09:55:46.6559764Z Cache hit for: gradle-transforms-v1-f26c7e609565d04a8b65749e8341c0ad
+2026-11-28T09:55:46.6563142Z Cache hit for: gradle-kotlin-dsl-v1-c00c8591b590210aa892d7345fccc215
+2026-11-28T09:55:46.6565699Z Cache hit for: gradle-groovy-dsl-v1-28b9a41f693ba754e53f6f5a3dfc445c
+2026-11-28T09:55:46.6614723Z Cache hit for: gradle-dependencies-v1-cc77dccc8ecfe7e730db92f1e8149224
+2026-11-28T09:55:46.8176532Z Received 60378 of 60378 (100.0%), 0.5 MBs/sec
+2026-11-28T09:55:46.8177062Z Cache Size: ~0 MB (60378 B)
+2026-11-28T09:55:46.8391063Z Received 86869 of 86869 (100.0%), 0.6 MBs/sec
+2026-11-28T09:55:46.8391483Z Cache Size: ~0 MB (86869 B)
+2026-11-28T09:55:46.8393267Z Received 91480 of 91480 (100.0%), 0.8 MBs/sec
+2026-11-28T09:55:46.8393716Z Cache Size: ~0 MB (91480 B)
+2026-11-28T09:55:47.2597180Z Received 41993403 of 41993403 (100.0%), 69.0 MBs/sec
+2026-11-28T09:55:47.2597839Z Cache Size: ~40 MB (41993403 B)
+2026-11-28T09:55:47.3850800Z [command]/usr/bin/tar -xf /home/runner/work/_temp/c0b6bac6-9d37-41f2-b387-94ac9f0183d0/cache.tzst -P -C /home/runner/work/bill-simulator-android/bill-simulator-android --use-compress-program unzstd
+2026-11-28T09:55:47.4342735Z [command]/usr/bin/tar -xf /home/runner/work/_temp/99fa4c06-6f8f-4d96-876b-e1797688ef69/cache.tzst -P -C /home/runner/work/bill-simulator-android/bill-simulator-android --use-compress-program unzstd
+2026-11-28T09:55:47.4456206Z [command]/usr/bin/tar -xf /home/runner/work/_temp/09e03c7c-3ed5-45ea-8cf4-88e574a51536/cache.tzst -P -C /home/runner/work/bill-simulator-android/bill-simulator-android --use-compress-program unzstd
+2026-11-28T09:55:47.5110559Z Cache restored successfully
+2026-11-28T09:55:47.5618467Z Restored cache entry with key gradle-instrumented-jars-v1-da27189608cc64b8ccdc1e8234084779 to /home/runner/.gradle/caches/jars-*/*/ in 1009ms
+2026-11-28T09:55:47.7074377Z Received 134217728 of 136358283 (98.4%), 123.7 MBs/sec
+2026-11-28T09:55:47.7078959Z Received 88080384 of 370232825 (23.8%), 83.4 MBs/sec
+2026-11-28T09:55:47.7304910Z Received 46137344 of 221789571 (20.8%), 43.9 MBs/sec
+2026-11-28T09:55:47.7543843Z Cache restored successfully
+2026-11-28T09:55:47.7544514Z Cache restored successfully
+2026-11-28T09:55:47.7546840Z Restored cache entry with key gradle-kotlin-dsl-v1-c00c8591b590210aa892d7345fccc215 to /home/runner/.gradle/caches/*/kotlin-dsl/accessors/*/,/home/runner/.gradle/caches/*/kotlin-dsl/scripts/*/ in 1202ms
+2026-11-28T09:55:47.7743347Z Restored cache entry with key gradle-groovy-dsl-v1-28b9a41f693ba754e53f6f5a3dfc445c to /home/runner/.gradle/caches/*/groovy-dsl/*/ in 1221ms
+2026-11-28T09:55:47.7838822Z Received 136358283 of 136358283 (100.0%), 117.0 MBs/sec
+2026-11-28T09:55:47.7839366Z Cache Size: ~130 MB (136358283 B)
+2026-11-28T09:55:47.8044790Z [command]/usr/bin/tar -xf /home/runner/work/_temp/daf65570-6bef-44fd-b22d-8bd8fb813ce6/cache.tzst -P -C /home/runner/work/bill-simulator-android/bill-simulator-android --use-compress-program unzstd
+2026-11-28T09:55:48.0028724Z [command]/usr/bin/tar -xf /home/runner/work/_temp/2bf3aa25-4fd2-45a1-a509-9f6c926c10b2/cache.tzst -P -C /home/runner/work/bill-simulator-android/bill-simulator-android --use-compress-program unzstd
+2026-11-28T09:55:48.2083080Z Cache restored successfully
+2026-11-28T09:55:48.2224439Z Restored cache entry with key gradle-generated-gradle-jars-v1-cb4b032a7d08b9bf1e84e9eacaebcc29 to /home/runner/.gradle/caches/9.3.1/generated-gradle-jars/gradle-api-9.3.1.jar in 1671ms
+2026-11-28T09:55:48.3697383Z Cache restored successfully
+2026-11-28T09:55:48.4102171Z Restored cache entry with key gradle-wrapper-zips-v1-8c0de4c6bda6041d6e054bf825a89c98 to /home/runner/.gradle/wrapper/dists/gradle-9.3.1-bin/23ovyewtku6u96viwx3xl3oks in 1858ms
+2026-11-28T09:55:48.7250475Z Received 289406976 of 370232825 (78.2%), 136.4 MBs/sec
+2026-11-28T09:55:48.7433943Z Received 188743680 of 221789571 (85.1%), 89.3 MBs/sec
+2026-11-28T09:55:48.8792764Z Received 221789571 of 221789571 (100.0%), 98.3 MBs/sec
+2026-11-28T09:55:48.8797943Z Cache Size: ~212 MB (221789571 B)
+2026-11-28T09:55:48.9500648Z [command]/usr/bin/tar -xf /home/runner/work/_temp/a83a6e8e-952b-4510-8074-d51c130b6974/cache.tzst -P -C /home/runner/work/bill-simulator-android/bill-simulator-android --use-compress-program unzstd
+2026-11-28T09:55:49.0098907Z Received 370232825 of 370232825 (100.0%), 152.9 MBs/sec
+2026-11-28T09:55:49.0099586Z Cache Size: ~353 MB (370232825 B)
+2026-11-28T09:55:49.0123578Z [command]/usr/bin/tar -xf /home/runner/work/_temp/744fb37b-ab06-4796-b78c-d446bb5cf4ea/cache.tzst -P -C /home/runner/work/bill-simulator-android/bill-simulator-android --use-compress-program unzstd
+2026-11-28T09:55:49.8288218Z Cache restored successfully
+2026-11-28T09:55:49.8500968Z Restored cache entry with key gradle-dependencies-v1-cc77dccc8ecfe7e730db92f1e8149224 to /home/runner/.gradle/caches/modules-*/files-*/*/*/*/* in 3297ms
+2026-11-28T09:55:51.1779062Z Cache restored successfully
+2026-11-28T09:55:51.1861872Z Restored cache entry with key gradle-transforms-v1-f26c7e609565d04a8b65749e8341c0ad to /home/runner/.gradle/caches/transforms-4/*/,/home/runner/.gradle/caches/*/transforms/*/ in 4633ms
+2026-11-28T09:55:51.2489140Z ##[endgroup]
+2026-11-28T09:55:51.2544761Z ##[group]All Gradle Wrapper jars are valid
+2026-11-28T09:55:51.2546141Z ✓ Found known Gradle Wrapper JAR files:
+2026-11-28T09:55:51.2547088Z   b3a875ddc1f044746e1b1a55f645584505f4a10438c1afea9f15e92a7c42ec13 gradle/wrapper/gradle-wrapper.jar
+2026-11-28T09:55:51.2547993Z ##[endgroup]
+2026-11-28T09:55:51.3443653Z ##[group]Run if [ ! -f debug.keystore ]; then
+2026-11-28T09:55:51.3444050Z [36;1mif [ ! -f debug.keystore ]; then[0m
+2026-11-28T09:55:51.3444856Z [36;1m  keytool -genkeypair -noprompt -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"[0m
+2026-11-28T09:55:51.3445569Z [36;1mfi[0m
+2026-11-28T09:55:51.3477542Z shell: /usr/bin/bash -e {0}
+2026-11-28T09:55:51.3477806Z env:
+2026-11-28T09:55:51.3478113Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-11-28T09:55:51.3478571Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-11-28T09:55:51.3478966Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-11-28T09:55:51.3479257Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-11-28T09:55:51.3479540Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-11-28T09:55:51.3479836Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-11-28T09:55:51.3480309Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-11-28T09:55:51.3480728Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-11-28T09:55:51.3481049Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-11-28T09:55:51.3481303Z ##[endgroup]
+2026-11-28T09:55:54.3628843Z Generating 2,048 bit RSA key pair and self-signed certificate (SHA384withRSA) with a validity of 10,000 days
+2026-11-28T09:55:54.3629985Z 	for: CN=Android Debug, O=Android, C=US
+2026-11-28T09:55:56.2447829Z ##[group]Run chmod +x ./gradlew
+2026-11-28T09:55:56.2448142Z [36;1mchmod +x ./gradlew[0m
+2026-11-28T09:55:56.2477545Z shell: /usr/bin/bash -e {0}
+2026-11-28T09:55:56.2477815Z env:
+2026-11-28T09:55:56.2478117Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-11-28T09:55:56.2478552Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-11-28T09:55:56.2478926Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-11-28T09:55:56.2479220Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-11-28T09:55:56.2479662Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-11-28T09:55:56.2479948Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-11-28T09:55:56.2480340Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-11-28T09:55:56.2480756Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-11-28T09:55:56.2481057Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-11-28T09:55:56.2481317Z ##[endgroup]
+2026-11-28T09:55:56.2702401Z ##[group]Run ./gradlew assembleDebug
+2026-11-28T09:55:56.2702718Z [36;1m./gradlew assembleDebug[0m
+2026-11-28T09:55:56.2729443Z shell: /usr/bin/bash -e {0}
+2026-11-28T09:55:56.2729718Z env:
+2026-11-28T09:55:56.2730033Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-11-28T09:55:56.2730482Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-11-28T09:55:56.2730879Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-11-28T09:55:56.2731194Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-11-28T09:55:56.2731508Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-11-28T09:55:56.2731804Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-11-28T09:55:56.2732209Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-11-28T09:55:56.2732640Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-11-28T09:55:56.2732963Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-11-28T09:55:56.2733270Z ##[endgroup]
+2026-11-28T09:55:58.4178155Z Starting a Gradle Daemon (subsequent builds will be faster)
+2026-11-28T09:56:02.4132135Z Calculating task graph as no cached configuration is available for tasks: assembleDebug
+2026-11-28T09:56:18.5208061Z > Task :app:preBuild UP-TO-DATE
+2026-11-28T09:56:18.5225355Z > Task :app:generateDebugAssets UP-TO-DATE
+2026-11-28T09:56:18.5257320Z > Task :app:preDebugBuild UP-TO-DATE
+2026-11-28T09:56:18.5287351Z > Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+2026-11-28T09:56:18.6136880Z > Task :app:processDebugGoogleServices FROM-CACHE
+2026-11-28T09:56:18.6137950Z > Task :app:generateDebugBuildConfig FROM-CACHE
+2026-11-28T09:56:18.6138706Z > Task :app:generateDebugResources
+2026-11-28T09:56:18.6139384Z > Task :app:javaPreCompileDebug FROM-CACHE
+2026-11-28T09:56:19.0133431Z > Task :app:packageDebugResources
+2026-11-28T09:56:19.6130625Z > Task :app:processDebugNavigationResources
+2026-11-28T09:56:19.6131222Z > Task :app:checkDebugDuplicateClasses
+2026-11-28T09:56:19.6131781Z > Task :app:desugarDebugFileDependencies FROM-CACHE
+2026-11-28T09:56:21.7147544Z > Task :app:mergeDebugAssets
+2026-11-28T09:56:21.8157569Z > Task :app:compressDebugAssets FROM-CACHE
+2026-11-28T09:56:21.8158629Z > Task :app:mergeLibDexDebug FROM-CACHE
+2026-11-28T09:56:22.1131550Z > Task :app:parseDebugLocalResources
+2026-11-28T09:56:22.1155926Z > Task :app:generateDebugRFile FROM-CACHE
+2026-11-28T09:56:22.1169649Z > Task :app:mapDebugSourceSetPaths
+2026-11-28T09:56:22.1172695Z > Task :app:compileDebugNavigationResources FROM-CACHE
+2026-11-28T09:56:22.3131220Z > Task :app:checkDebugAarMetadata
+2026-11-28T09:56:22.3157184Z > Task :app:createDebugCompatibleScreenManifests
+2026-11-28T09:56:22.3161238Z > Task :app:extractDeepLinksDebug FROM-CACHE
+2026-11-28T09:56:22.5179206Z > Task :app:processDebugMainManifest FROM-CACHE
+2026-11-28T09:56:22.5192742Z > Task :app:processDebugManifest FROM-CACHE
+2026-11-28T09:56:22.5265868Z > Task :app:processDebugManifestForPackage FROM-CACHE
+2026-11-28T09:56:22.5329294Z > Task :app:mergeDebugJniLibFolders
+2026-11-28T09:56:22.7137694Z > Task :app:mergeDebugNativeLibs
+2026-11-28T09:56:22.9147371Z 
+2026-11-28T09:56:22.9167757Z > Task :app:stripDebugDebugSymbols
+2026-11-28T09:56:22.9179284Z Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libdatastore_shared_counter.so. Run with --info option to learn more.
+2026-11-28T09:56:22.9206865Z 
+2026-11-28T09:56:22.9237123Z > Task :app:validateSigningDebug
+2026-11-28T09:56:22.9259625Z > Task :app:mergeExtDexDebug FROM-CACHE
+2026-11-28T09:56:22.9286893Z > Task :app:writeDebugAppMetadata
+2026-11-28T09:56:22.9287601Z > Task :app:writeDebugSigningConfigVersions
+2026-11-28T09:56:25.0137857Z > Task :app:mergeDebugResources
+2026-11-28T09:56:26.0130710Z > Task :app:processDebugResources
+2026-11-28T09:56:30.4130566Z > Task :app:kspDebugKotlin
+2026-11-28T09:56:43.8129532Z 
+2026-11-28T09:56:43.8133140Z > Task :app:compileDebugKotlin FAILED
+2026-11-28T09:56:43.8148806Z e: file:///home/runner/work/bill-simulator-android/bill-simulator-android/app/src/main/java/com/example/cloud/GoogleAuthHelper.kt:50:36 Unresolved reference 'default_web_client_id'.
+2026-11-28T09:56:43.8151572Z e: file:///home/runner/work/bill-simulator-android/bill-simulator-android/app/src/main/java/com/example/cloud/GoogleAuthHelper.kt:89:36 Unresolved reference 'default_web_client_id'.
+2026-11-28T09:56:43.9157031Z 
+2026-11-28T09:56:43.9157652Z FAILURE: Build failed with an exception.
+2026-11-28T09:56:43.9157968Z 
+2026-11-28T09:56:43.9158090Z * What went wrong:
+2026-11-28T09:56:43.9158537Z Execution failed for task ':app:compileDebugKotlin'.
+2026-11-28T09:56:43.9159583Z > A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+2026-11-28T09:56:43.9160519Z    > Compilation error. See log for more details
+2026-11-28T09:56:43.9160809Z 
+2026-11-28T09:56:43.9160932Z * Try:
+2026-11-28T09:56:43.9161310Z > Run with --stacktrace option to get the stack trace.
+2026-11-28T09:56:43.9161842Z > Run with --info or --debug option to get more log output.
+2026-11-28T09:56:43.9162465Z > Run with --scan to get full insights from a Build Scan (powered by Develocity).
+2026-11-28T09:56:43.9163079Z > Get more help at https://help.gradle.org.
+2026-11-28T09:56:43.9163383Z 
+2026-11-28T09:56:43.9163523Z BUILD FAILED in 47s
+2026-11-28T09:56:43.9164220Z gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1795859763668.json
+2026-11-28T09:56:43.9164994Z 32 actionable tasks: 19 executed, 13 from cache
+2026-11-28T09:56:43.9165455Z Configuration cache entry stored.
+2026-11-28T09:56:44.3551218Z ##[error]Process completed with exit code 1.
+2026-11-28T09:56:44.3721543Z Post job cleanup.
+2026-11-28T09:56:44.5654322Z In post-action step
+2026-11-28T09:56:44.5664484Z ##[group]Stopping Gradle daemons
+2026-11-28T09:56:44.5665331Z Stopping Gradle daemons for /home/runner/.gradle/wrapper/dists/gradle-9.3.1-bin/23ovyewtku6u96viwx3xl3oks/gradle-9.3.1
+2026-11-28T09:56:44.5677986Z [command]/home/runner/.gradle/wrapper/dists/gradle-9.3.1-bin/23ovyewtku6u96viwx3xl3oks/gradle-9.3.1/bin/gradle --stop
+2026-11-28T09:56:45.3427843Z Stopping Daemon(s)
+2026-11-28T09:56:45.3428242Z 1 Daemon stopped
+2026-11-28T09:56:45.3526500Z ##[endgroup]
+2026-11-28T09:56:45.3527519Z Not performing cache-cleanup due to build failure
+2026-11-28T09:56:45.3528129Z ##[group]Caching Gradle state
+2026-11-28T09:56:45.3691534Z Not saving configuration-cache state, as no encryption key was provided
+2026-11-28T09:56:45.9767386Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/bill-simulator-android/bill-simulator-android --files-from manifest.txt --use-compress-program zstdmt
+2026-11-28T09:56:46.1052801Z Sent 94691 of 94691 (100.0%), 2.4 MBs/sec
+2026-11-28T09:56:46.2259659Z Saved cache entry with key gradle-kotlin-dsl-v1-a718a25dd067d78d9f4f2f1e9776e22d from /home/runner/.gradle/caches/*/kotlin-dsl/accessors/*/,/home/runner/.gradle/caches/*/kotlin-dsl/scripts/*/ in 295ms
+2026-11-28T09:56:46.8764909Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/bill-simulator-android/bill-simulator-android --files-from manifest.txt --use-compress-program zstdmt
+2026-11-28T09:56:49.3971659Z Sent 20773619 of 222100211 (9.4%), 19.8 MBs/sec
+2026-11-28T09:56:49.6030102Z Sent 222100211 of 222100211 (100.0%), 175.5 MBs/sec
+2026-11-28T09:56:49.6959885Z Saved cache entry with key gradle-transforms-v1-a4f3247a3c0ed993d28db655ad09ae07 from /home/runner/.gradle/caches/transforms-4/*/,/home/runner/.gradle/caches/*/transforms/*/ in 3279ms
+2026-11-28T09:56:51.1837049Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/bill-simulator-android/bill-simulator-android --files-from manifest.txt --use-compress-program zstdmt
+2026-11-28T09:56:51.9855373Z Sent 49535452 of 49535452 (100.0%), 79.4 MBs/sec
+2026-11-28T09:56:52.0635245Z Saved cache entry with key gradle-home-v1|Linux-X64|build-and-test[5df42585ae8f8da228c604b8b4e8707c]-8208d9f88aa564f58338e60f65e5db4f57d97e30 from /home/runner/.gradle/caches,/home/runner/.gradle/notifications,/home/runner/.gradle/.setup-gradle in 891ms
+2026-11-28T09:56:52.0636676Z ##[endgroup]
+2026-11-28T09:56:52.0643238Z Generating Job Summary
+2026-11-28T09:56:52.0654147Z Completed post-action step
+2026-11-28T09:56:52.0869982Z Post job cleanup.
+2026-11-28T09:56:52.2003143Z (node:2600) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-28T09:56:52.2003880Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-28T09:56:52.2153491Z Post job cleanup.
+2026-11-28T09:56:52.2872156Z [command]/usr/bin/git version
+2026-11-28T09:56:52.2910492Z git version 2.56.1
+2026-11-28T09:56:52.2941565Z Temporarily overriding HOME='/home/runner/work/_temp/ff0c370a-aa98-41d6-b140-d3390af7e432' before making global git config changes
+2026-11-28T09:56:52.2942845Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-28T09:56:52.2946569Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/bill-simulator-android/bill-simulator-android
+2026-11-28T09:56:52.2981921Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-28T09:56:52.3012429Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-28T09:56:52.3281419Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-28T09:56:52.3314578Z http.https://github.com/.extraheader
+2026-11-28T09:56:52.3325506Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-28T09:56:52.3372514Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-28T09:56:52.3641237Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-28T09:56:52.3695266Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-28T09:56:52.4155797Z Cleaning up orphan processes
+2026-11-28T09:56:52.4457984Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-java@v4, gradle/actions/setup-gradle@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
